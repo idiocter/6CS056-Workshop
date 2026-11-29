@@ -1,41 +1,43 @@
-# Workshop 2: MVC in Laravel
+# Workshop 3 · Laravel REST API
 
-A Blade-based Training Institute Management System built with Laravel 13. The application provides complete CRUD workflows for students and courses, using resource controllers, route model binding, shared validation rules, Blade layouts, partials, and reusable components.
+The Training Institute app serves the existing Blade pages and a JSON API for students and courses. Both use the same database and validation rules.
 
-## Run with Docker
+## Local setup
 
-Docker Desktop must be running. From this folder:
-
-```bash
-docker compose up -d
-```
-
-The first clean setup can be built with:
+Use PHP 8.4.1 or newer within PHP 8, Composer, and MySQL. Create a MySQL database named `workshop3` and give the local `laravel` user access to it. From this folder, install dependencies and create the local configuration.
 
 ```bash
-docker compose up -d --build
+composer install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Open [http://localhost:8000](http://localhost:8000).
-
-| Service | Address |
-| --- | --- |
-| Laravel | http://localhost:8000 |
-| Mailpit | http://localhost:8025 |
-| MySQL | localhost:3306 |
-| SSH | localhost:2222 |
-
-MySQL uses database `laravel`, username `laravel`, and password `password` by default. These values can be changed through the environment variables in `compose.yaml`.
-
-## Useful commands
+Set `DB_PASSWORD` in `.env` to the password for your local MySQL user. In DBeaver, connect to `127.0.0.1:3306` using the same database and account.
 
 ```bash
-docker compose exec app php artisan route:list --except-vendor
-docker compose exec app php artisan migrate
-docker compose exec app php artisan test
-docker compose exec app ./vendor/bin/pint
-docker compose logs -f app
-docker compose down
+php artisan migrate
+php artisan serve
 ```
 
-The app container runs database migrations when it starts. The project is Blade-only, so no Vite development server is required.
+Open the [Blade app](http://127.0.0.1:8000). Its stylesheet is served from `public/css/app.css`.
+
+## API
+
+The same five routes are available under `/api/students` and `/api/courses`.
+
+| Method | Path suffix | Response |
+| --- | --- | --- |
+| GET | collection | 200 with a JSON list |
+| POST | collection | 201 with the created record |
+| GET | `/{id}` | 200 with the requested record |
+| PUT or PATCH | `/{id}` | 200 with the updated record |
+| DELETE | `/{id}` | 204 with an empty body |
+
+Send JSON for writes and include all required fields on updates, including PATCH. Validation errors return 422 and unknown records return 404. The API is for local coursework with sample records and uses unauthenticated routes.
+
+```bash
+php artisan route:list --path=api
+php artisan test
+```
+
+See the [API test report](docs/api-test-report.md) for request payloads and captured responses.
