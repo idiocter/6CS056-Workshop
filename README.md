@@ -10,8 +10,11 @@ Adv_Fullstack/
 │   └── Tutorial3-Starter/
 └── Workshops/
     ├── Workshop1/
-    └── Workshop2/
+    ├── Workshop2/
+    └── Workshop3/
 ```
+
+[Workshop 3 setup and API documentation](Workshops/Workshop3/README.md)
 
 ## Production deployments
 
@@ -41,11 +44,11 @@ brew services start mysql@8.4
 Run the creator from the repository root. The project name determines its folder:
 
 ```bash
-./laravel-create.sh Workshop3 --blade
+./laravel-create.sh Workshop4 --blade
 ./laravel-create.sh Tutorial4 --blade
 ```
 
-These commands create `Workshops/Workshop3` and `Tutorials/Tutorial4`. The script also works when called from another directory because it resolves the repository root from its own location.
+These commands create `Workshops/Workshop4` and `Tutorials/Tutorial4`. The script also works when called from another directory because it resolves the repository root from its own location.
 
 Available choices are `--blade`, `--vite`, `--react`, `--vue`, `--svelte` and `--livewire`. Leave the choice out to use the interactive menu.
 
@@ -86,14 +89,14 @@ In DBeaver, create a MySQL connection using host `localhost`, port `3306`, usern
 ```bash
 git switch main
 git pull --ff-only
-git switch -c Workshop3
-./laravel-create.sh Workshop3 --blade
-git add Workshops/Workshop3
-git commit -m "Complete Workshop 3"
+git switch -c Workshop4
+./laravel-create.sh Workshop4 --blade
+git add Workshops/Workshop4
+git commit -m "Complete Workshop 4"
 git switch main
-git merge --no-ff Workshop3
+git merge --no-ff Workshop4
 ```
 
 The branch inherits the existing collection from `main`, but its changes stay limited to its own workshop folder. After merging, `main` contains the new workshop as well as all earlier work. Follow the same pattern with branches such as `Tutorial4` and paths such as `Tutorials/Tutorial4`.
 
-The existing `Workshop1` and `Workshop2` branches are retained as isolated workshop snapshots. Do not force-push rewritten branch history unless you intentionally want to replace the corresponding remote branch.
+The `Workshop1`, `Workshop2`, and `Workshop3` branches contain their respective workshop snapshots. Do not force-push rewritten branch history unless you intentionally want to replace the corresponding remote branch.
