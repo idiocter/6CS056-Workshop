@@ -6,14 +6,15 @@ use App\Http\Requests\Course\StoreCourseRequest;
 use App\Http\Requests\Course\UpdateCourseRequest;
 use App\Models\Course;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CourseController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         return view('course.list', [
-            'courses' => Course::query()->orderBy('name')->get(),
+            'courses' => Course::visibleTo($request->user())->orderBy('name')->get(),
         ]);
     }
 
@@ -24,7 +25,7 @@ class CourseController extends Controller
 
     public function store(StoreCourseRequest $request): RedirectResponse
     {
-        $course = Course::create($request->validated());
+        $course = $request->user()->courses()->create($request->validated());
 
         return redirect()
             ->route('courses.index')

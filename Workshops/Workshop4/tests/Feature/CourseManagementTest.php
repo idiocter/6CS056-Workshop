@@ -2,13 +2,20 @@
 
 namespace Tests\Feature;
 
-use App\Models\Course;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class CourseManagementTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_a_course_can_be_created(): void
     {
@@ -51,7 +58,7 @@ class CourseManagementTest extends TestCase
 
     public function test_a_course_can_be_viewed_and_updated(): void
     {
-        $course = Course::create([
+        $course = auth()->user()->courses()->create([
             'name' => 'PHP Basics',
             'duration' => 6,
             'fee' => 9000,
@@ -82,7 +89,7 @@ class CourseManagementTest extends TestCase
 
     public function test_a_course_can_be_deleted_and_missing_courses_return_404(): void
     {
-        $course = Course::create([
+        $course = auth()->user()->courses()->create([
             'name' => 'Database Design',
             'duration' => 5,
             'fee' => 8000,

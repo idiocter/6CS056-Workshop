@@ -8,19 +8,20 @@ use App\Http\Requests\Course\UpdateCourseRequest;
 use App\Http\Resources\CourseResource;
 use App\Models\Course;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
 
 class CourseController extends Controller
 {
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): AnonymousResourceCollection
     {
-        return CourseResource::collection(Course::query()->orderBy('name')->get());
+        return CourseResource::collection(Course::visibleTo($request->user())->orderBy('name')->get());
     }
 
     public function store(StoreCourseRequest $request): JsonResponse
     {
-        $course = Course::create($request->validated());
+        $course = $request->user()->courses()->create($request->validated());
 
         return (new CourseResource($course->refresh()))
             ->response()

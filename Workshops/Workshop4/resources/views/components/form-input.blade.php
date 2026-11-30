@@ -6,7 +6,7 @@
         type="{{ $type }}"
         id="{{ $name }}"
         name="{{ $name }}"
-        value="{{ old($name, $value) }}"
+        @if($type !== 'password') value="{{ old($name, $value) }}" @endif
         @error($name) aria-invalid="true" aria-describedby="{{ $name }}-error" @enderror
         {{ $attributes->merge(['class' => 'form-control']) }}
     >

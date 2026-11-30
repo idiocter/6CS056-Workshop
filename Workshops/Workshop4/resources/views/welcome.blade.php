@@ -4,7 +4,7 @@
 
 @section('content')
     <section class="hero">
-        <p class="eyebrow">Workshop 3</p>
+        <p class="eyebrow">Workshop 4</p>
         <h1>Training Institute Management System</h1>
         <p>Manage student records and course information from one place.</p>
     </section>
