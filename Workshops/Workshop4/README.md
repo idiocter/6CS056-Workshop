@@ -1,10 +1,10 @@
-# Workshop 3 · Laravel REST API
+# Workshop 4 · Authentication and course ownership
 
-The Training Institute app serves the existing Blade pages and a JSON API for students and courses. Both use the same database and validation rules.
+The Training Institute app uses session authentication for Blade pages and Sanctum tokens for the JSON API. Users manage their own courses. Admins can manage any course.
 
 ## Local setup
 
-Use PHP 8.4.1 or newer within PHP 8, Composer, and MySQL. Create a MySQL database named `workshop3` and give the local `laravel` user access to it. From this folder, install dependencies and create the local configuration.
+Use PHP 8.4.1 or newer within PHP 8, Composer, and MySQL. Create a MySQL database named `workshop4` and give the local `laravel` user access to it. From this folder, install dependencies and create the local configuration.
 
 ```bash
 composer install
@@ -19,11 +19,23 @@ php artisan migrate
 php artisan serve
 ```
 
-Open the [Blade app](http://127.0.0.1:8000). Its stylesheet is served from `public/css/app.css`.
+Open the [Blade app](http://127.0.0.1:8000/register) to create an account. Each account starts with the `user` role.
+
+To test admin access locally, register a separate test account, then set its role in DBeaver.
+
+```sql
+UPDATE users SET role = 'admin' WHERE email = 'admin@example.test';
+```
+
+Courses carried over from a database that predates ownership remain available to admins.
 
 ## API
 
-The same five routes are available under `/api/students` and `/api/courses`.
+In Postman, send `POST http://127.0.0.1:8000/api/tokens` with `Accept: application/json` and a JSON body containing the registered account's `email`, `password`, and a `device_name` such as `Postman`. The response returns HTTP 201 and a `token` field. Paste that value under **Authorization → Bearer Token** for requests to `/api/students` or `/api/courses`.
+
+Try a `GET /api/courses` with the token for HTTP 200, then send the same request without it for HTTP 401.
+
+The same five CRUD routes are available under both resources.
 
 | Method | Path suffix | Response |
 | --- | --- | --- |
@@ -33,11 +45,11 @@ The same five routes are available under `/api/students` and `/api/courses`.
 | PUT or PATCH | `/{id}` | 200 with the updated record |
 | DELETE | `/{id}` | 204 with an empty body |
 
-Send JSON for writes and include all required fields on updates, including PATCH. Validation errors return 422 and unknown records return 404. The API is for local coursework with sample records and uses unauthenticated routes.
+Send JSON for writes and include all required fields on updates, including PATCH. Validation errors return 422, requests to another user's course return 403, and unknown records return 404.
 
 ```bash
 php artisan route:list --path=api
 php artisan test
 ```
 
-See the [API test report](docs/api-test-report.md) for request payloads and captured responses.
+See the [Word test report](docs/workshop-4-test-report.docx) for screenshots and results.
