@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Home')
-
-@section('content')
+<x-layouts.app title="Home">
     <section class="hero">
         <p class="eyebrow">Workshop 3</p>
         <h1>Training Institute Management System</h1>
@@ -19,4 +15,4 @@
             <span>View and maintain the course catalogue.</span>
         </a>
     </div>
-@endsection
+</x-layouts.app>

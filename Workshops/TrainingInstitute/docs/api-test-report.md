@@ -1,6 +1,6 @@
 # Workshop 3 API test report
 
-[Workshop3 branch on GitHub](https://github.com/idiocter/6CS056-Workshop/tree/Workshop3/Workshops/Workshop3)
+[Workshop3 branch on GitHub](https://github.com/idiocter/6CS056-Workshop/tree/Workshop3/Workshops/TrainingInstitute)
 
 The requests were sent with Playwright to a local Laravel server backed by the `workshop3` MySQL database. The screenshots show the recorded HTTP statuses and JSON bodies. Both runs create a sample record, confirm it appears in the collection and detail endpoints, update it, reject an invalid request, delete it, and confirm it is gone.
 
