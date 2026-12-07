@@ -4,12 +4,12 @@ The Training Institute app uses session authentication for Blade pages and Sanct
 
 ## Workshop branches
 
-This branch continues Workshop 4 in the same application directory, `Workshops/Workshop4`. Start the next workshop from this branch and keep editing that directory.
+This branch continues the training institute application in `Workshops/TrainingInstitute`, the shared directory for Workshop 5 and future workshops. Start the next workshop from this branch and keep editing that directory.
 
 ```bash
 git fetch origin
 git switch -c Workshop6 origin/Workshop5
-cd Workshops/Workshop4
+cd Workshops/TrainingInstitute
 ```
 
 ## Dashboard search
