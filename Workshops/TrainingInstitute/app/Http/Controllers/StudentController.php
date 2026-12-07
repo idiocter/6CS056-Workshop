@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Student\StoreStudentRequest;
-use App\Http\Requests\Student\UpdateStudentRequest;
 use App\Models\Student;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class StudentController extends Controller
@@ -27,11 +26,7 @@ class StudentController extends Controller
         $search = trim($validated['search'] ?? '');
         $pageSize = 10;
         $query = Student::query()
-            ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search): void {
-                $query->whereLike('name', "%{$search}%")
-                    ->orWhereLike('email', "%{$search}%")
-                    ->orWhereLike('phone', "%{$search}%");
-            }));
+            ->when($search !== '', fn ($query) => $query->whereLike('name', "%{$search}%"));
 
         $lastPage = max(1, (int) ceil($query->count() / $pageSize));
         $currentPage = min((int) ($validated['page'] ?? 1), $lastPage);
@@ -44,7 +39,6 @@ class StudentController extends Controller
             'students' => $students,
             'current_page' => $currentPage,
             'last_page' => $lastPage,
-            'rows' => view('student.rows', compact('students'))->render(),
         ]);
     }
 
@@ -53,9 +47,9 @@ class StudentController extends Controller
         return view('student.create');
     }
 
-    public function store(StoreStudentRequest $request): RedirectResponse
+    public function store(Request $request): RedirectResponse
     {
-        $student = Student::create($request->validated());
+        $student = Student::create($request->validate($this->rules()));
 
         return redirect()
             ->route('students.index')
@@ -72,9 +66,9 @@ class StudentController extends Controller
         return view('student.edit', ['student' => $student]);
     }
 
-    public function update(UpdateStudentRequest $request, Student $student): RedirectResponse
+    public function update(Request $request, Student $student): RedirectResponse
     {
-        $student->update($request->validated());
+        $student->update($request->validate($this->rules($student)));
 
         return redirect()
             ->route('students.show', $student)
@@ -88,5 +82,21 @@ class StudentController extends Controller
         return redirect()
             ->route('students.index')
             ->with('success', 'Student deleted successfully.');
+    }
+
+    private function rules(?Student $student = null): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:255'],
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('students', 'email')->ignore($student?->id),
+            ],
+            'phone' => ['required', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:500'],
+            'date_of_birth' => ['nullable', 'date'],
+        ];
     }
 }

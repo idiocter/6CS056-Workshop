@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', $course->name)
-
-@section('content')
+<x-layouts.app :title="$course->name">
     <div class="page-header">
         <div>
             <p class="eyebrow">Course #{{ $course->id }}</p>
@@ -36,4 +32,4 @@
             <dd>{{ $course->is_active ? 'Active' : 'Inactive' }}</dd>
         </div>
     </dl>
-@endsection
+</x-layouts.app>
