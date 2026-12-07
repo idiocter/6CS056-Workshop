@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Course\StoreCourseRequest;
-use App\Http\Requests\Course\UpdateCourseRequest;
 use App\Models\Course;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class CourseController extends Controller
@@ -15,7 +14,7 @@ class CourseController extends Controller
     public function index(Request $request): View
     {
         return view('course.list', [
-            'courses' => Course::visibleTo($request->user())->orderBy('name')->orderBy('id')->get(),
+            'courses' => Course::visibleTo($request->user())->latest()->orderByDesc('id')->get(),
         ]);
     }
 
@@ -25,13 +24,12 @@ class CourseController extends Controller
         $search = trim($validated['search'] ?? '');
         $courses = Course::visibleTo($request->user())
             ->when($search !== '', fn ($query) => $query->whereLike('name', "%{$search}%"))
-            ->orderBy('name')
-            ->orderBy('id')
+            ->latest()
+            ->orderByDesc('id')
             ->get(['id', 'name', 'duration', 'fee', 'difficulty', 'is_active']);
 
         return response()->json([
             'courses' => $courses,
-            'rows' => view('course.rows', compact('courses'))->render(),
         ]);
     }
 
@@ -40,9 +38,9 @@ class CourseController extends Controller
         return view('course.create');
     }
 
-    public function store(StoreCourseRequest $request): RedirectResponse
+    public function store(Request $request): RedirectResponse
     {
-        $course = $request->user()->courses()->create($request->validated());
+        $course = $request->user()->courses()->create($request->validate($this->rules()));
 
         return redirect()
             ->route('courses.index')
@@ -59,9 +57,9 @@ class CourseController extends Controller
         return view('course.edit', ['course' => $course]);
     }
 
-    public function update(UpdateCourseRequest $request, Course $course): RedirectResponse
+    public function update(Request $request, Course $course): RedirectResponse
     {
-        $course->update($request->validated());
+        $course->update($request->validate($this->rules()));
 
         return redirect()
             ->route('courses.show', $course)
@@ -75,5 +73,17 @@ class CourseController extends Controller
         return redirect()
             ->route('courses.index')
             ->with('success', 'Course deleted successfully.');
+    }
+
+    private function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'duration' => ['required', 'integer', 'min:1'],
+            'fee' => ['required', 'numeric', 'min:0'],
+            'difficulty' => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
+            'is_active' => ['required', 'boolean'],
+        ];
     }
 }

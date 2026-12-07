@@ -1,3 +1,5 @@
+@props(['student' => null])
+
 @php
     $student = $student ?? new \App\Models\Student();
 @endphp

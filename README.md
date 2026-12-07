@@ -81,7 +81,7 @@ In DBeaver, create a MySQL connection using host `localhost`, port `3306`, usern
 
 ## Git workflow
 
-Each new workshop starts from the previous workshop branch. Workshop 5 and later use the same Laravel directory, `Workshops/TrainingInstitute`. The original `Workshop1` through `Workshop4` branches retain their historical directory layouts.
+All workshop branches use `Workshops/TrainingInstitute`. Workshop 2 continues Workshop 1, Workshop 3 adds the REST API to Workshop 2, and Workshop 4 follows the separate authentication track described in its brief. Workshop 5 continues Workshop 4. Start future enhancements from the latest completed workshop branch.
 
 To start Workshop 6 after completing Workshop 5:
 

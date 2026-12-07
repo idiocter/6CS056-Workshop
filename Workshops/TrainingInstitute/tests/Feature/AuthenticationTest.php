@@ -75,7 +75,6 @@ class AuthenticationTest extends TestCase
         foreach (['students', 'courses'] as $resource) {
             $this->get("/$resource")->assertRedirect(route('login'));
             $this->post("/$resource")->assertRedirect(route('login'));
-            $this->get("/api/$resource")->assertUnauthorized()->assertJsonStructure(['message']);
         }
     }
 

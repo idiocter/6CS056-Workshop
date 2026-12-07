@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', $student->name)
-
-@section('content')
+<x-layouts.app :title="$student->name">
     <div class="page-header">
         <div>
             <p class="eyebrow">Student #{{ $student->id }}</p>
@@ -36,4 +32,4 @@
             <dd>{{ $student->age ?? 'Not available' }}</dd>
         </div>
     </dl>
-@endsection
+</x-layouts.app>

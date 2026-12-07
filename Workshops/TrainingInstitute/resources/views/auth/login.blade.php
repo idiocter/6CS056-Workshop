@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Log in')
-
-@section('content')
+<x-layouts.app title="Log in">
     <div class="page-header compact">
         <h1>Log in</h1>
     </div>
@@ -17,4 +13,4 @@
             <a href="{{ route('register') }}">Create an account</a>
         </div>
     </form>
-@endsection
+</x-layouts.app>

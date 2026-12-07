@@ -5,6 +5,8 @@ const status = list.querySelector('[data-list-status]');
 const previous = list.querySelector('[data-previous]');
 const next = list.querySelector('[data-next]');
 const pageLabel = list.querySelector('[data-page]');
+const rowTemplate = list.querySelector('[data-row-template]');
+const emptyTemplate = list.querySelector('[data-empty-template]');
 
 let currentPage = 1;
 let lastPage = 1;
@@ -18,6 +20,47 @@ function updatePagination(busy) {
         next.disabled = busy || currentPage >= lastPage;
         pageLabel.textContent = `Page ${currentPage} of ${lastPage}`;
     }
+}
+
+function buildTableRow(record) {
+    const row = rowTemplate.content.firstElementChild.cloneNode(true);
+    for (const field of row.querySelectorAll('[data-field]')) {
+        const name = field.dataset.field;
+        const value = record[name];
+
+        if (name === 'is_active') {
+            field.classList.add(value ? 'status-active' : 'status-inactive');
+            field.textContent = value ? 'Active' : 'Inactive';
+        } else if (name === 'fee') {
+            field.textContent = Number(value).toFixed(2);
+        } else if (name === 'duration') {
+            field.textContent = `${value} weeks`;
+        } else {
+            field.textContent = value ?? '';
+        }
+    }
+
+    const email = row.querySelector('[data-email]');
+    if (email) {
+        email.href = `mailto:${encodeURIComponent(record.email)}`;
+    }
+
+    const id = encodeURIComponent(record.id);
+    for (const link of row.querySelectorAll('a[href*="__record__"]')) {
+        link.setAttribute('href', link.getAttribute('href').replace('__record__', id));
+    }
+    const form = row.querySelector('form[action]');
+    if (form) {
+        form.setAttribute('action', form.getAttribute('action').replace('__record__', id));
+    }
+
+    return row;
+}
+
+function renderRows(records) {
+    rows.replaceChildren(...(records.length
+        ? records.map(buildTableRow)
+        : [emptyTemplate.content.cloneNode(true)]));
 }
 
 async function loadRows(page = 1) {
@@ -43,8 +86,7 @@ async function loadRows(page = 1) {
             return;
         }
 
-        // The server supplies escaped Blade markup for the table and its actions.
-        rows.innerHTML = data.rows;
+        renderRows(data.students ?? data.courses);
         visibleSearch = term;
         currentPage = data.current_page ?? 1;
         lastPage = data.last_page ?? 1;

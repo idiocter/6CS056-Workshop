@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Create Course')
-
-@section('content')
+<x-layouts.app title="Create Course">
     <div class="page-header compact">
         <div>
             <p class="eyebrow">Courses</p>
@@ -12,11 +8,11 @@
 
     <form action="{{ route('courses.store') }}" method="POST" class="record-form">
         @csrf
-        @include('course._form')
+        <x-courses.form :course="$course ?? null" />
 
         <div class="form-actions">
             <button type="submit" class="btn">Create course</button>
             <a href="{{ route('courses.index') }}" class="btn btn-secondary">Cancel</a>
         </div>
     </form>
-@endsection
+</x-layouts.app>

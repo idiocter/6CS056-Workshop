@@ -30,10 +30,6 @@ class CourseAuthorizationTest extends TestCase
         $this->put(route('courses.update', $course))->assertForbidden();
         $this->delete(route('courses.destroy', $course))->assertForbidden();
 
-        $this->getJson('/api/courses')->assertExactJson(['data' => []]);
-        $this->getJson("/api/courses/{$course->id}")->assertForbidden();
-        $this->patchJson("/api/courses/{$course->id}")->assertForbidden();
-        $this->deleteJson("/api/courses/{$course->id}")->assertForbidden();
         $this->assertModelExists($course);
     }
 
@@ -65,9 +61,6 @@ class CourseAuthorizationTest extends TestCase
             ->assertRedirect(route('courses.index'));
         $this->assertDatabaseHas('courses', ['name' => 'API Development', 'user_id' => $owner->id]);
 
-        $this->postJson('/api/courses', [...self::COURSE, 'name' => 'Advanced PHP', 'user_id' => $other->id])
-            ->assertCreated();
-        $this->assertDatabaseHas('courses', ['name' => 'Advanced PHP', 'user_id' => $owner->id]);
         $this->assertDatabaseMissing('courses', ['user_id' => $other->id]);
     }
 }

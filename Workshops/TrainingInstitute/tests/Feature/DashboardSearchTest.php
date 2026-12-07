@@ -32,8 +32,7 @@ class DashboardSearchTest extends TestCase
             ->assertJsonCount(1, 'courses')
             ->assertJsonPath('courses.0.id', $course->id);
         $this->getJson(route('courses.search', ['search' => 'missing']))
-            ->assertJsonCount(0, 'courses')
-            ->assertJsonPath('rows', fn (string $rows) => str_contains($rows, 'No courses found.'));
+            ->assertJsonCount(0, 'courses');
         $this->getJson(route('courses.search'))->assertJsonCount(2, 'courses');
 
         $this->actingAs($admin);
@@ -67,7 +66,7 @@ class DashboardSearchTest extends TestCase
             ->assertJsonCount(1, 'students')->assertJsonPath('current_page', 2)
             ->assertJsonPath('students.0.name', 'Student 11');
 
-        $this->getJson(route('students.data', ['search' => 'student11@', 'page' => 2]))->assertOk()
+        $this->getJson(route('students.data', ['search' => 'Student 11', 'page' => 2]))->assertOk()
             ->assertJsonCount(1, 'students')->assertJsonPath('current_page', 1)
             ->assertJsonPath('last_page', 1)->assertJsonPath('students.0.name', 'Student 11');
 

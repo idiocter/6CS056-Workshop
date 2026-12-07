@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Courses')
-
-@section('content')
+<x-layouts.app title="Courses">
     <section data-async-list data-url="{{ route('courses.search') }}">
         <div class="page-header">
             <div>
@@ -31,11 +27,35 @@
                         <th scope="col" class="actions-column">Actions</th>
                     </tr>
                 </thead>
-                <tbody data-list-rows>
+                <tbody id="course-results" data-list-rows>
                     @include('course.rows')
                 </tbody>
             </table>
         </div>
+        <template data-row-template>
+            <tr>
+                <td data-field="id"></td>
+                <td class="primary-cell" data-field="name"></td>
+                <td data-field="duration"></td>
+                <td data-field="fee"></td>
+                <td data-field="difficulty"></td>
+                <td>
+                    <span class="status" data-field="is_active"></span>
+                </td>
+                <td>
+                    <div class="table-actions">
+                        <a href="{{ route('courses.show', '__record__') }}" class="btn btn-secondary btn-small">View</a>
+                        <a href="{{ route('courses.edit', '__record__') }}" class="btn btn-secondary btn-small">Edit</a>
+                        <x-delete-form :action="route('courses.destroy', '__record__')" />
+                    </div>
+                </td>
+            </tr>
+        </template>
+        <template data-empty-template>
+            <tr>
+                <td colspan="7" class="empty-state">No courses found.</td>
+            </tr>
+        </template>
     </section>
     <script src="{{ asset('js/async-list.js') }}" defer></script>
-@endsection
+</x-layouts.app>
