@@ -1,3 +1,5 @@
+@props(['course' => null])
+
 @php
     $course = $course ?? new \App\Models\Course(['is_active' => true]);
 @endphp

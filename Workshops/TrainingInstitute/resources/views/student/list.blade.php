@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Students')
-
-@section('content')
+<x-layouts.app title="Students">
     <div class="page-header">
         <div>
             <p class="eyebrow">Records</p>
@@ -45,4 +41,4 @@
             </tbody>
         </table>
     </div>
-@endsection
+</x-layouts.app>
