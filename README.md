@@ -1,6 +1,6 @@
 # Advanced Full Stack Development
 
-Laravel coursework is grouped by type. The `main` branch contains tutorials and archived workshop snapshots. The latest workshop application is on the [Workshop5 branch](https://github.com/idiocter/6CS056-Workshop/tree/Workshop5/Workshops/Workshop4).
+The workshops develop one Laravel application in `Workshops/TrainingInstitute`. Each workshop has its own Git branch. The `main` branch includes the Workshop 5 version of the application and the tutorials.
 
 ```text
 Adv_Fullstack/
@@ -9,15 +9,10 @@ Adv_Fullstack/
 │   ├── Tutorial2/
 │   └── Tutorial3-Starter/
 └── Workshops/
-    ├── Workshop1/
-    ├── Workshop2/
-    ├── Workshop3/
-    └── Workshop4/
+    └── TrainingInstitute/
 ```
 
-[Workshop 3 setup and API documentation](Workshops/Workshop3/README.md)
-
-[Workshop 4 setup and authentication documentation](Workshops/Workshop4/README.md)
+[Training Institute setup and documentation](Workshops/TrainingInstitute/README.md)
 
 ## Production deployments
 
@@ -47,18 +42,17 @@ brew services start mysql@8.4
 Run the creator from the repository root. The project name determines its folder:
 
 ```bash
-./laravel-create.sh WorkshopExample --blade
 ./laravel-create.sh Tutorial4 --blade
 ```
 
-These commands create `Workshops/WorkshopExample` and `Tutorials/Tutorial4`. For continuing the training institute application, use the workshop branch workflow below. The script also works when called from another directory because it resolves the repository root from its own location.
+This command creates `Tutorials/Tutorial4`. For continuing the training institute application, use the workshop branch workflow below. The script also works when called from another directory because it resolves the repository root from its own location.
 
 Available choices are `--blade`, `--vite`, `--react`, `--vue`, `--svelte` and `--livewire`. Leave the choice out to use the interactive menu.
 
 Start a project with:
 
 ```bash
-cd Workshops/Workshop3
+cd Workshops/TrainingInstitute
 php artisan serve
 ```
 
@@ -87,14 +81,14 @@ In DBeaver, create a MySQL connection using host `localhost`, port `3306`, usern
 
 ## Git workflow
 
-Each new workshop starts from the previous workshop branch. Workshop 5 and later use the same Laravel directory, `Workshops/Workshop4`, so switching branches changes the version of the application in that folder. The earlier workshop snapshots remain available on their original branches.
+Each new workshop starts from the previous workshop branch. Workshop 5 and later use the same Laravel directory, `Workshops/TrainingInstitute`. The original `Workshop1` through `Workshop4` branches retain their historical directory layouts.
 
 To start Workshop 6 after completing Workshop 5:
 
 ```bash
 git fetch origin
 git switch -c Workshop6 origin/Workshop5
-cd Workshops/Workshop4
+cd Workshops/TrainingInstitute
 # Make and test the Workshop 6 changes here.
 git add -- .
 git commit -m "Complete Workshop 6"
