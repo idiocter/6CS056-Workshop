@@ -5,15 +5,46 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Student\StoreStudentRequest;
 use App\Http\Requests\Student\UpdateStudentRequest;
 use App\Models\Student;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class StudentController extends Controller
 {
     public function index(): View
     {
-        return view('student.list', [
-            'students' => Student::query()->orderBy('name')->get(),
+        return view('student.list');
+    }
+
+    public function data(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:255'],
+            'page' => ['sometimes', 'integer', 'min:1'],
+        ]);
+
+        $search = trim($validated['search'] ?? '');
+        $pageSize = 10;
+        $query = Student::query()
+            ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search): void {
+                $query->whereLike('name', "%{$search}%")
+                    ->orWhereLike('email', "%{$search}%")
+                    ->orWhereLike('phone', "%{$search}%");
+            }));
+
+        $lastPage = max(1, (int) ceil($query->count() / $pageSize));
+        $currentPage = min((int) ($validated['page'] ?? 1), $lastPage);
+        $students = $query->orderBy('name')->orderBy('id')
+            ->skip(($currentPage - 1) * $pageSize)
+            ->take($pageSize)
+            ->get(['id', 'name', 'email', 'phone']);
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $currentPage,
+            'last_page' => $lastPage,
+            'rows' => view('student.rows', compact('students'))->render(),
         ]);
     }
 

@@ -1,6 +1,22 @@
-# Workshop 4 · Authentication and course ownership
+# Workshop 5 · Dashboard search and pagination
 
 The Training Institute app uses session authentication for Blade pages and Sanctum tokens for the JSON API. Users manage their own courses. Admins can manage any course.
+
+## Workshop branches
+
+This branch continues Workshop 4 in the same application directory, `Workshops/Workshop4`. Start the next workshop from this branch and keep editing that directory.
+
+```bash
+git fetch origin
+git switch -c Workshop6 origin/Workshop5
+cd Workshops/Workshop4
+```
+
+## Dashboard search
+
+The Courses dashboard searches course names and applies the same visibility rules as the course list. The Students dashboard loads records with Fetch, searches names, email addresses and phone numbers, and shows 10 records per page. Both searches debounce input, cancel obsolete requests and display errors.
+
+`GET /courses/search?search=laravel` and `GET /students/data?search=student&page=1` use the signed-in browser session. They return JSON records and render the table rows with Blade so that the initial list and asynchronous results share the same markup and actions.
 
 ## Local setup
 
@@ -52,4 +68,4 @@ php artisan route:list --path=api
 php artisan test
 ```
 
-See the [Word test report](docs/workshop-4-test-report.docx) for screenshots and results.
+For the prior workshop, see the [Word test report](docs/workshop-4-test-report.docx) for screenshots and results.
