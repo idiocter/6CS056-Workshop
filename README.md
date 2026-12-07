@@ -1,6 +1,6 @@
 # Advanced Full Stack Development
 
-Laravel coursework is grouped by type. The `main` branch is the complete collection.
+Laravel coursework is grouped by type. The `main` branch contains tutorials and archived workshop snapshots. The latest workshop application is on the [Workshop5 branch](https://github.com/idiocter/6CS056-Workshop/tree/Workshop5/Workshops/Workshop4).
 
 ```text
 Adv_Fullstack/
@@ -47,11 +47,11 @@ brew services start mysql@8.4
 Run the creator from the repository root. The project name determines its folder:
 
 ```bash
-./laravel-create.sh Workshop5 --blade
+./laravel-create.sh WorkshopExample --blade
 ./laravel-create.sh Tutorial4 --blade
 ```
 
-These commands create `Workshops/Workshop5` and `Tutorials/Tutorial4`. The script also works when called from another directory because it resolves the repository root from its own location.
+These commands create `Workshops/WorkshopExample` and `Tutorials/Tutorial4`. For continuing the training institute application, use the workshop branch workflow below. The script also works when called from another directory because it resolves the repository root from its own location.
 
 Available choices are `--blade`, `--vite`, `--react`, `--vue`, `--svelte` and `--livewire`. Leave the choice out to use the interactive menu.
 
@@ -87,19 +87,18 @@ In DBeaver, create a MySQL connection using host `localhost`, port `3306`, usern
 
 ## Git workflow
 
-`main` keeps every completed tutorial and workshop. Use one branch for the work on each new workshop:
+Each new workshop starts from the previous workshop branch. Workshop 5 and later use the same Laravel directory, `Workshops/Workshop4`, so switching branches changes the version of the application in that folder. The earlier workshop snapshots remain available on their original branches.
+
+To start Workshop 6 after completing Workshop 5:
 
 ```bash
-git switch main
-git pull --ff-only
-git switch -c Workshop5
-./laravel-create.sh Workshop5 --blade
-git add Workshops/Workshop5
-git commit -m "Complete Workshop 5"
-git switch main
-git merge --no-ff Workshop5
+git fetch origin
+git switch -c Workshop6 origin/Workshop5
+cd Workshops/Workshop4
+# Make and test the Workshop 6 changes here.
+git add -- .
+git commit -m "Complete Workshop 6"
+git push -u origin Workshop6
 ```
 
-The branch inherits the existing collection from `main`, but its changes stay limited to its own workshop folder. After merging, `main` contains the new workshop as well as all earlier work. Follow the same pattern with branches such as `Tutorial4` and paths such as `Tutorials/Tutorial4`.
-
-The `Workshop1` through `Workshop4` branches contain their respective workshop snapshots. Do not force-push rewritten branch history unless you intentionally want to replace the corresponding remote branch.
+Push each workshop to its own branch. Continue subsequent workshops from the latest completed workshop branch.
