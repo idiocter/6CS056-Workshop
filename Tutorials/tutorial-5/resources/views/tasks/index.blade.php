@@ -46,16 +46,20 @@
             name="title"
             placeholder="Task title"
             required
+            class = "w-full my-2 border-gray-300 rounded-lg p-2"
         >
 
 
         <textarea
             name="description"
             placeholder="Task description"
+            class = "w-full my-2 border-gray-300 rounded-lg min-h-24 p-2"
         ></textarea>
 
 
-        <select name="status">
+        <select 
+        class = "w-full my-2 border-gray-300 rounded-lg p-2"
+        name="status">
 
 
             <option value="pending">Pending</option>
