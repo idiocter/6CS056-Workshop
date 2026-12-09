@@ -2,7 +2,7 @@ console.log("tasks.js loaded");
 
 
 const modal = document.getElementById("task-modal");
-const modalBody = modal.querySelector(".modal-body");
+const modalBody = modal.querySelector("[data-modal-body]");
 
 
 // Open delete confirmation modal
@@ -27,7 +27,7 @@ async function openDeleteModal(button) {
 
 
         modalBody.innerHTML = html;
-        modal.style.display = "flex";
+        modal.classList.replace("hidden", "flex");
 
 
     } catch (error) {
@@ -39,17 +39,14 @@ async function openDeleteModal(button) {
 
 // Close modal
 function closeModal() {
-    modal.style.display = "none";
+    modal.classList.replace("flex", "hidden");
     modalBody.innerHTML = "";
 }
 
 
 // Close modal using close buttons
 modal.addEventListener("click", function (event) {
-    if (
-        event.target.classList.contains("modal-close") ||
-        event.target.classList.contains("cancel-delete")
-    ) {
+    if (event.target.closest("[data-modal-close]")) {
         closeModal();
     }
 

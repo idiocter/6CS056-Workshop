@@ -4,7 +4,7 @@
 @section('content')
 
 
-    <h1 class="text-2xl font-bold mb-4">Task Manager</h1>
+    <h1 class="text-2xl font-bold mb-4 text-[#1f2937]">Task Manager</h1>
 
 
     <p class="text-gray-600 mb-4">Laravel + SQLite + JavaScript Fetch</p>
@@ -46,19 +46,19 @@
             name="title"
             placeholder="Task title"
             required
-            class = "w-full my-2 border-gray-300 rounded-lg p-2"
+            class="my-2 w-full rounded-lg border border-gray-300 p-2"
         >
 
 
         <textarea
             name="description"
             placeholder="Task description"
-            class = "w-full my-2 border-gray-300 rounded-lg min-h-24 p-2"
+            class="my-2 min-h-24 w-full rounded-lg border border-gray-300 p-2"
         ></textarea>
 
 
         <select 
-        class = "w-full my-2 border-gray-300 rounded-lg p-2"
+        class="my-2 w-full rounded-lg border border-gray-300 p-2"
         name="status">
 
 
@@ -77,10 +77,11 @@
         <input
             type="date"
             name="due_date"
+            class="my-[8px] w-full rounded-[5px] border border-[#ccc] p-[10px]"
         >
 
 
-        <button type="submit" class="btn-primary">
+        <button type="submit" class="cursor-pointer rounded-[5px] bg-[#2563eb] px-[16px] py-[10px] text-white">
             Create Task
         </button>
 
@@ -88,7 +89,7 @@
     </form>
 
 
-    <hr>
+    <hr class="my-[25px] border-t border-[#ddd]">
 
 
     <h2>Tasks</h2>
@@ -98,10 +99,11 @@
         type="search"
         id="search"
         placeholder="Search tasks..."
+        class="my-[8px] w-full rounded-[5px] border border-[#ccc] p-[10px]"
     >
 
 
-    <table>
+    <table class="mt-[20px] w-full border-collapse [&_th]:bg-[#f3f4f6] [&_:is(th,td)]:border [&_:is(th,td)]:border-[#ddd] [&_:is(th,td)]:p-[12px] [&_:is(th,td)]:text-left">
 
 
         <thead>
@@ -133,7 +135,12 @@
 
 
                     <td>
-                        <span class="badge badge-{{ $task->status }}">
+                        <span @class([
+                            'inline-block rounded-[15px] px-[10px] py-[5px] text-[12px]',
+                            'bg-[#fef3c7] text-[#92400e]' => $task->status === 'pending',
+                            'bg-[#dbeafe] text-[#1e40af]' => $task->status === 'in_progress',
+                            'bg-[#dcfce7] text-[#166534]' => $task->status === 'completed',
+                        ])>
                             {{ ucfirst(str_replace('_', ' ', $task->status)) }}
                         </span>
                     </td>
@@ -149,12 +156,12 @@
                     <td>
 
 
-                        <div class="actions">
+                        <div class="flex gap-[5px]">
 
 
                             <button
                                 type="button"
-                                class="btn-danger"
+                                class="cursor-pointer rounded-[5px] bg-[#dc2626] px-[16px] py-[10px] text-white"
                                 data-id="{{ $task->id }}"
                                 onclick="openDeleteModal(this)"
                             >
@@ -180,7 +187,7 @@
                     <td colspan="4">
 
 
-                        <div class="empty-state">
+                        <div class="p-[20px] text-center">
                             <h3>No tasks yet</h3>
                             <p>Create your first task above.</p>
                         </div>
@@ -204,13 +211,13 @@
     <!-- Delete Confirmation Modal -->
 
 
-    <div id="task-modal" class="modal">
+    <div id="task-modal" class="fixed inset-0 z-[1000] hidden items-center justify-center bg-black/50 p-[20px]">
 
 
-        <div class="modal-content">
+        <div class="w-[450px] max-w-full rounded-[10px] bg-white p-[20px]">
 
 
-            <div class="modal-header">
+            <div class="flex items-center justify-between">
 
 
                 <h2>Confirm Delete</h2>
@@ -218,7 +225,8 @@
 
                 <button
                     type="button"
-                    class="modal-close"
+                    class="cursor-pointer rounded-[5px] bg-[#e5e7eb] px-[16px] py-[10px] text-[20px]"
+                    data-modal-close
                     aria-label="Close"
                 >
                     &times;
@@ -228,7 +236,7 @@
             </div>
 
 
-            <div class="modal-body">
+            <div class="mt-[15px]" data-modal-body>
 
 
                 <!-- Dynamic content loaded using Fetch -->

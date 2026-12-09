@@ -22,12 +22,12 @@
         @method('DELETE')
 
 
-        <button type="submit" class="btn-danger">
+        <button type="submit" class="cursor-pointer rounded-[5px] bg-[#dc2626] px-[16px] py-[10px] text-white">
             Confirm Delete
         </button>
 
 
-        <button type="button" class="modal-close cancel-delete">
+        <button type="button" class="cursor-pointer rounded-[5px] bg-[#e5e7eb] px-[16px] py-[10px] text-[20px]" data-modal-close>
             Cancel
         </button>
 
