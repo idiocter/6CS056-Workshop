@@ -4,21 +4,21 @@
 @section('content')
 
 
-    <h1>Task Manager</h1>
+    <h1 class="text-2xl font-bold mb-4">Task Manager</h1>
 
 
-    <p>Laravel + SQLite + JavaScript Fetch</p>
+    <p class="text-gray-600 mb-4">Laravel + SQLite + JavaScript Fetch</p>
 
 
     @if(session('success'))
-        <div class="alert">
+        <div class="my-4 rounded bg-green-100 p-4 text-green-800">
             {{ session('success') }}
         </div>
     @endif
 
 
     @if($errors->any())
-        <div class="alert" style="background:#fee2e2">
+        <div class="my-4 rounded bg-red-100 p-4 text-red-800">
 
 
             <ul>
@@ -32,7 +32,7 @@
     @endif
 
 
-    <h2>Create Task</h2>
+    <h2 class="text-xl font-bold mb-4 text-center">Create Task</h2>
 
 
     <form method="POST" action="{{ route('tasks.store') }}">
@@ -227,7 +227,7 @@
             <div class="modal-body">
 
 
-                <!-- Dynamic content loaded using Fetch -->1
+                <!-- Dynamic content loaded using Fetch -->
 
 
             </div>

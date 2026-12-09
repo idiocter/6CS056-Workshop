@@ -27,7 +27,7 @@ async function openDeleteModal(button) {
 
 
         modalBody.innerHTML = html;
-        modal.style.display = "block";
+        modal.style.display = "flex";
 
 
     } catch (error) {
