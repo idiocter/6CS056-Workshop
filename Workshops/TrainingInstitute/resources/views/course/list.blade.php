@@ -1,6 +1,6 @@
 <x-layouts.app title="Courses">
     <section data-async-list data-url="{{ route('courses.search') }}">
-        <div class="page-header">
+        <div class="page-header flex-col items-start gap-4 md:flex-row md:items-end">
             <div>
                 <p class="eyebrow">Catalogue</p>
                 <h1>Courses</h1>
@@ -8,14 +8,15 @@
             <a href="{{ route('courses.create') }}" class="btn">Create course</a>
         </div>
 
-        <div class="form-group">
+        <div class="form-group min-w-0">
             <label for="course-search">Search courses</label>
-            <input type="search" class="form-control" id="course-search" data-search maxlength="255">
+            <input type="search" class="form-control min-w-0 max-w-full" id="course-search" data-search maxlength="255">
         </div>
         <p data-list-status role="status"></p>
 
-        <div class="table-wrap">
-            <table>
+        <div class="table-wrap max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-blue-600"
+             role="region" aria-label="Courses table" tabindex="0">
+            <table class="min-w-max">
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
@@ -43,7 +44,7 @@
                     <span class="status" data-field="is_active"></span>
                 </td>
                 <td>
-                    <div class="table-actions">
+                    <div class="table-actions gap-3">
                         <a href="{{ route('courses.show', '__record__') }}" class="btn btn-secondary btn-small">View</a>
                         <a href="{{ route('courses.edit', '__record__') }}" class="btn btn-secondary btn-small">Edit</a>
                         <x-delete-form :action="route('courses.destroy', '__record__')" />

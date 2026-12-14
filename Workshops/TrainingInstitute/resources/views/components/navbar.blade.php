@@ -1,7 +1,7 @@
 <nav class="navbar" aria-label="Primary navigation">
-    <div class="navbar-inner">
+    <div class="navbar-inner flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:px-6 sm:py-0">
         <a href="{{ route('home') }}" class="brand">Training Institute</a>
-        <div class="nav-links">
+        <div class="nav-links min-w-0 flex-wrap gap-1 sm:gap-2 [&_a]:min-h-11 [&_button]:min-h-11">
             @auth
             <a href="{{ route('students.index') }}"
                class="{{ request()->routeIs('students.*') ? 'active' : '' }}"

@@ -1,6 +1,6 @@
 @props(['name', 'label', 'value' => ''])
 
-<div class="form-group">
+<div class="form-group min-w-0">
     <label for="{{ $name }}">{{ $label }}</label>
     <textarea
         id="{{ $name }}"

@@ -11,7 +11,7 @@
             </span>
         </td>
         <td>
-            <div class="table-actions">
+            <div class="table-actions gap-3">
                 <a href="{{ route('courses.show', $course) }}" class="btn btn-secondary btn-small">View</a>
                 <a href="{{ route('courses.edit', $course) }}" class="btn btn-secondary btn-small">Edit</a>
                 <x-delete-form :action="route('courses.destroy', $course)" />

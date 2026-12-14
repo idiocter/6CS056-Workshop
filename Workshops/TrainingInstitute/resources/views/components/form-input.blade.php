@@ -1,6 +1,6 @@
 @props(['name', 'label', 'type' => 'text', 'value' => ''])
 
-<div class="form-group">
+<div class="form-group min-w-0">
     <label for="{{ $name }}">{{ $label }}</label>
     <input
         type="{{ $type }}"

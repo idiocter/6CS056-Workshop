@@ -6,14 +6,14 @@
 
 <x-form-input name="name" label="Name" :value="$course->name" required />
 <x-form-textarea name="description" label="Description" :value="$course->description" rows="5" />
-<div class="form-row">
+<div class="form-row grid-cols-1 sm:grid-cols-2">
     <x-form-input name="duration" label="Duration (weeks)" type="number" min="1" :value="$course->duration" required />
     <x-form-input name="fee" label="Fee" type="number" min="0" step="0.01" :value="$course->fee" required />
 </div>
 
-<div class="form-group">
+<div class="form-group min-w-0">
     <label for="difficulty">Difficulty</label>
-    <select id="difficulty" name="difficulty" class="form-control" required
+    <select id="difficulty" name="difficulty" class="form-control min-w-0 max-w-full" required
             @error('difficulty') aria-invalid="true" aria-describedby="difficulty-error" @enderror>
         <option value="" disabled @selected(! old('difficulty', $course->difficulty))>Choose a level</option>
         @foreach(['Easy', 'Medium', 'Hard'] as $level)
